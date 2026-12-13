@@ -84,9 +84,9 @@
   "definition",
   context term-dictionary.get().Definition,
 )
-#let theorem = border-text-box(
+#let proposition = border-text-box(
   "theorem",
-  context term-dictionary.get().Theorem,
+  context term-dictionary.get().Proposition,
 )
 #let remark = non-border-text-box(
   "remark",
