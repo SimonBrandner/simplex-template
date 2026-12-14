@@ -12,12 +12,14 @@
   abstract-other-language: none,
   keywords-other-language: none,
   show-outline: true,
+  unified-counters: true,
   lang: "en",
   body,
 ) = {
   if lang == "cs" {
     term-dictionary.update(cs-dictionary)
   }
+  unify-counters.update(unified-counters)
 
   set page(paper: "a4")
   set enum(numbering: "(a)", indent: 10pt)

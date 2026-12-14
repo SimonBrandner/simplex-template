@@ -2,24 +2,26 @@
 #import "colors.typ": light-color
 #import "term-dictionaries.typ": *
 
-#let counter-name(kind) = kind + ":counter"
+#let unify-counters = state("unify-counters", true)
+#let counter-name(kind) = {
+  kind = if unify-counters.get() { "unified" } else { kind }
+  kind + ":counter"
+}
 #let label-name(kind) = kind + ":label"
 
 #let text-box(kind, supplement) = {
-  let box-counter = counter(counter-name(kind))
-
   content => {
     figure(
       outlined: false,
       kind: kind,
       supplement: supplement,
-    )[
-      #box-counter.step()
-      #content(
+      content(
         context {
+          let box-counter = counter(counter-name(kind))
+          box-counter.step()
           let numbers = (
             ..counter(heading).get(),
-            ..box-counter.get(),
+            ..box-counter.get().map(x => x + 1),
           )
 
           [#metadata(numbers)#label(label-name(kind))#supplement #numbering(
@@ -27,8 +29,8 @@
               ..numbers,
             )]
         },
-      )
-    ]
+      ),
+    )
   }
 }
 
